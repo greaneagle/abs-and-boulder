@@ -1,0 +1,11 @@
+{
+  "name": "abs-and-boulder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve dist",
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  }
+}
