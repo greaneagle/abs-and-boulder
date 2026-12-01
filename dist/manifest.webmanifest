@@ -1,0 +1,14 @@
+{
+  "name": "ABS & BOULDER",
+  "short_name": "A&B",
+  "description": "Private, offline-first abs and bouldering training tracker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0D0F12",
+  "theme_color": "#0D0F12",
+  "icons": [
+    {"src":"./icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
