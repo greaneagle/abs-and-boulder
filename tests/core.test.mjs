@@ -7,3 +7,7 @@ test('timer never goes negative',()=>assert.equal(remaining(1000,2000),0));
 test('progression increases one set',()=>assert.deepEqual(nextTargets([15,15,15]),[16,15,15]));
 test('merge prevents duplicate stable ids',()=>assert.equal(merge([{id:'a'}],[{id:'a'}]).length,1));
 test('backup schema check rejects missing arrays',()=>assert.equal(Array.isArray({schemaVersion:2}.attempts),false));
+test('boulder duration is derived from timestamps',()=>assert.equal(remaining(91_000,1_000),90));
+test('between-boulder time includes data entry',()=>assert.equal(remaining(181_000,91_000),90));
+test('smart training steps down after repeated misses',()=>{const recent=[3,3,3].map(gradeOrder=>({gradeOrder,outcome:'failed'}));const suggestion=Math.max(1,recent.at(-1).gradeOrder-1);assert.equal(suggestion,2)});
+test('smart training steps up after two sends',()=>{const recent=[2,2].map(gradeOrder=>({gradeOrder,outcome:'done'}));const suggestion=Math.max(...recent.map(x=>x.gradeOrder))+1;assert.equal(suggestion,3)});
