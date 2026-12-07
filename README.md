@@ -2,6 +2,8 @@
 
 An offline-first, mobile workout PWA for guided abdominal training, structured bouldering and unstructured free climbing. It has no accounts, analytics or remote database: personal records stay in the browser's IndexedDB until explicitly exported.
 
+Climbing sessions include per-boulder start/stop timing, automatically inferred between-boulder time, expandable session history, JSON/CSV log export, and an optional Smart Training mode that adapts grade suggestions to recent results without restricting what the climber records.
+
 ## Run locally
 
 Node 20+ is recommended.
