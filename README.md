@@ -38,4 +38,4 @@ Timestamp-based timer recovery is reliable after reopening, but a PWA cannot gua
 
 ## Mobility routines
 
-The Mobility tab includes illustrated, guided 5- and 10-minute warm-ups plus 5- and 10-minute post-climb stretching routines. Each movement has a form cue and automatic countdown timer.
+The Mobility tab includes illustrated, guided 5- and 10-minute warm-ups plus 5- and 10-minute post-climb stretching routines. Each movement has an optimized illustration, a form cue, and an automatic countdown timer.
