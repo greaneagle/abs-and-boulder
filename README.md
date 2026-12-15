@@ -35,3 +35,7 @@ Browser storage remains specific to the origin and browser profile. Clearing sit
 ## Mobile browser limitations
 
 Timestamp-based timer recovery is reliable after reopening, but a PWA cannot guarantee sound, vibration, wake lock or continuous JavaScript execution while the OS suspends it. The app deliberately does not claim background alarms. Service-worker updates never delete IndexedDB records.
+
+## Mobility routines
+
+The Mobility tab includes illustrated, guided 5- and 10-minute warm-ups plus 5- and 10-minute post-climb stretching routines. Each movement has a form cue and automatic countdown timer.
