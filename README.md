@@ -39,3 +39,10 @@ Timestamp-based timer recovery is reliable after reopening, but a PWA cannot gua
 ## Mobility routines
 
 The Mobility tab includes illustrated, guided 5- and 10-minute warm-ups plus 5- and 10-minute post-climb stretching routines. Each movement has an optimized illustration, a form cue, and an automatic countdown timer.
+
+
+### Smart Training paths
+
+- **Power Volume** (default): favors successful reps, keeps grade 3 as the main work zone, schedules grade-2 recovery reps, and requires four straight grade-3 sends before an optional grade-4 test.
+- **Balanced Build**: advances after three sends at the same grade.
+- **Limit Project**: allows short challenge blocks with explicit recovery.
