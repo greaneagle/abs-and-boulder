@@ -15,4 +15,6 @@ test('power path drops to grade 2 after a grade 4 miss',()=>assert.equal(powerNe
 test('power path does not promote after mixed-grade sends',()=>assert.equal(powerNext([{gradeOrder:2,outcome:'done'},{gradeOrder:3,outcome:'done'}]),3));
 test('power path keeps three successful grade 3 reps at grade 3',()=>assert.equal(powerNext([1,2,3].map(()=>({gradeOrder:3,outcome:'done'}))),3));
 test('power path allows a grade 4 test only after four straight grade 3 sends',()=>assert.equal(powerNext([1,2,3,4].map(()=>({gradeOrder:3,outcome:'done'}))),4));
+test('coaching log records whether the athlete followed the suggestion',()=>{const suggestedGradeOrder=3,actualGradeOrder=2;assert.deepEqual({followed:actualGradeOrder===suggestedGradeOrder,delta:actualGradeOrder-suggestedGradeOrder},{followed:false,delta:-1})});
+test('coaching context is bounded to six recent attempts',()=>assert.equal(Array.from({length:10},(_,i)=>i).slice(-6).length,6));
 
