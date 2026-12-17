@@ -9,5 +9,10 @@ test('merge prevents duplicate stable ids',()=>assert.equal(merge([{id:'a'}],[{i
 test('backup schema check rejects missing arrays',()=>assert.equal(Array.isArray({schemaVersion:2}.attempts),false));
 test('boulder duration is derived from timestamps',()=>assert.equal(remaining(91_000,1_000),90));
 test('between-boulder time includes data entry',()=>assert.equal(remaining(181_000,91_000),90));
-test('smart training steps down after repeated misses',()=>{const recent=[3,3,3].map(gradeOrder=>({gradeOrder,outcome:'failed'}));const suggestion=Math.max(1,recent.at(-1).gradeOrder-1);assert.equal(suggestion,2)});
-test('smart training steps up after two sends',()=>{const recent=[2,2].map(gradeOrder=>({gradeOrder,outcome:'done'}));const suggestion=Math.max(...recent.map(x=>x.gradeOrder))+1;assert.equal(suggestion,3)});
+const endingStreak=(items,grade)=>{let n=0;for(let i=items.length-1;i>=0&&items[i].gradeOrder===grade&&items[i].outcome==='done';i--)n++;return n};
+const powerNext=items=>{const last=items.at(-1);if(last.outcome==='failed')return last.gradeOrder>=3?2:Math.max(1,last.gradeOrder-1);if(last.gradeOrder===3)return endingStreak(items,3)>=4?4:3;return last.gradeOrder};
+test('power path drops to grade 2 after a grade 4 miss',()=>assert.equal(powerNext([{gradeOrder:4,outcome:'failed'}]),2));
+test('power path does not promote after mixed-grade sends',()=>assert.equal(powerNext([{gradeOrder:2,outcome:'done'},{gradeOrder:3,outcome:'done'}]),3));
+test('power path keeps three successful grade 3 reps at grade 3',()=>assert.equal(powerNext([1,2,3].map(()=>({gradeOrder:3,outcome:'done'}))),3));
+test('power path allows a grade 4 test only after four straight grade 3 sends',()=>assert.equal(powerNext([1,2,3,4].map(()=>({gradeOrder:3,outcome:'done'}))),4));
+

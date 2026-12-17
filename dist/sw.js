@@ -1,4 +1,4 @@
-const CACHE='abs-boulder-v5';
+const CACHE='abs-boulder-v6';
 const SHELL=['./','./index.html','./styles.css','./app.js','./manifest.webmanifest','./icons/icon.svg','./assets/mobility-poses.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([
@@ -14,3 +14,4 @@ self.addEventListener('fetch',e=>{
     return r
   }).catch(()=>caches.match(e.request).then(hit=>hit||caches.match('./index.html'))));
 });
+
